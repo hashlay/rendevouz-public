@@ -187,10 +187,10 @@ export const PublishedResultsPage: React.FC<PublishedResultsPageProps> = ({
   // Filtered grouped events
   const filteredEvents = useMemo(() => {
     return groupedEvents.filter((group) => {
-      const gEvent = (group.eventName || '').toLowerCase();
-      const gCat = (group.category || '').toLowerCase();
-      const sEvent = (selectedEvent || '').toLowerCase();
-      const q = (searchQuery || '').trim().toLowerCase();
+      const gEvent = String(group.eventName || '').toLowerCase();
+      const gCat = String(group.category || '').toLowerCase();
+      const sEvent = String(selectedEvent || '').toLowerCase();
+      const q = String(searchQuery || '').trim().toLowerCase();
 
       const matchesCategory = selectedCategory === 'All' || group.category === selectedCategory;
       const matchesEvent = selectedEvent === 'All' || gEvent === sEvent;
@@ -199,9 +199,9 @@ export const PublishedResultsPage: React.FC<PublishedResultsPageProps> = ({
         gEvent.includes(q) ||
         gCat.includes(q) ||
         group.items.some((i) => {
-          const pName = (i.participantName || (i as any).candidateName || (i as any).name || (i as any).teamName || '').toLowerCase();
-          const cNum = (i.codeNumber || (i as any).chestNumber || (i as any).chestNo || (i as any).teamNumber || '').toLowerCase();
-          const dept = (i.department || (i as any).unitName || (i as any).team || (i as any).teamName || '').toLowerCase();
+          const pName = String(i.participantName || (i as any).candidateName || (i as any).name || (i as any).teamName || '').toLowerCase();
+          const cNum = String(i.codeNumber ?? (i as any).chestNumber ?? (i as any).chestNo ?? (i as any).teamNumber ?? '').toLowerCase();
+          const dept = String(i.department || (i as any).unitName || (i as any).team || (i as any).teamName || '').toLowerCase();
           return pName.includes(q) || cNum.includes(q) || dept.includes(q);
         });
 
